@@ -19,3 +19,138 @@ body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;
 @media(max-width:760px){.dashboard-grid{grid-template-columns:1fr}.right-column{display:grid;grid-template-columns:1fr 1fr;align-items:start}.sync-status{grid-column:1/-1}.workload-chart{height:190px}.chart-medium{height:190px}.monthly-chart{height:180px}}
 @media(max-width:540px){.dashboard-shell{width:calc(100% - 18px);padding:12px 0 20px}.brand-mark{width:38px;height:38px;flex-basis:38px}.brand-mark svg{width:25px;height:25px}.title{font-size:20px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:6px}.employee-filter,.year-filter,.month-filter,.search-control{width:100%;min-width:0}.search-control{grid-column:1/-1}.reset-button{width:100%;height:35px;grid-column:1/-1}.dashboard-grid{gap:8px}.left-column,.right-column{gap:8px}.workload-card{padding:10px}.workload-heading{align-items:flex-start}.workload-heading h2{font-size:11px}.workload-heading p{font-size:8px}.workload-tag{font-size:7px;padding:4px 6px}.workload-chart{height:170px}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.kpi-card{min-height:64px;padding:8px}.kpi-copy .metric{font-size:15px}.kpi-copy .muted{font-size:8px}.charts-grid{grid-template-columns:1fr}.chart-panel{padding:10px}.chart-medium{height:185px}.people{grid-template-columns:1fr;gap:6px}.emp{min-height:60px}.monthly-head{align-items:flex-start;flex-direction:column}.monthly-total{width:100%}.monthly-chart{height:175px}.monthly-table-wrap table{min-width:560px}.right-column{grid-template-columns:1fr}.sync-status{grid-column:auto}.register-accordion>summary{padding:10px}.info-panel{padding:11px}.panel{border-radius:12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* NOVA premium refinement — v2 */
+:root{
+  --gap-tight:6px;
+  --glass-edge:rgba(106,178,255,.42);
+  --glass-highlight:rgba(117,221,255,.12);
+}
+html,body{min-height:100%;background-color:#050a1d}
+body{
+  background:
+    radial-gradient(ellipse 42% 32% at 5% 0%,rgba(128,55,255,.23),transparent 72%),
+    radial-gradient(ellipse 38% 35% at 100% 9%,rgba(0,207,255,.19),transparent 70%),
+    radial-gradient(ellipse 42% 38% at 92% 100%,rgba(0,107,211,.16),transparent 72%),
+    radial-gradient(ellipse 28% 22% at 48% 54%,rgba(90,56,190,.07),transparent 75%),
+    linear-gradient(128deg,#05091c 0%,#09142d 48%,#050b20 100%);
+}
+body:before,body:after{
+  width:680px;height:680px;filter:blur(100px);opacity:.2;
+}
+body:before{top:-390px;left:-280px;background:#8b43ff}
+body:after{right:-390px;bottom:-390px;background:#00cfff}
+body:after{content:"";position:fixed;z-index:-1;pointer-events:none}
+.dashboard-shell{width:calc(100% - 40px);max-width:1600px;padding-top:14px;padding-bottom:20px}
+.top{gap:12px;margin-bottom:6px}
+.dashboard-grid{gap:6px;grid-template-columns:minmax(0,2.12fr) minmax(250px,.88fr)}
+.left-column,.right-column{gap:6px}
+.panel{border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.19),inset 0 1px 0 rgba(255,255,255,.055)}
+.workload-card,.chart-panel,.employees-panel,.monthly-panel{margin:0}
+.workload-card{padding:10px 12px 9px}
+.workload-chart{height:142px}
+.kpi-grid{gap:6px;margin:0}
+.kpi-card{min-height:66px;padding:8px 9px;border-radius:12px}
+.charts-grid{gap:6px}
+.chart-panel{padding:9px 10px}
+.chart-medium{height:132px}
+.employees-panel{padding:9px 10px}
+.people{gap:7px}
+.emp{min-height:58px;padding:7px 9px}
+.monthly-panel{padding:9px 10px 8px}
+.monthly-chart-note{margin:5px 0 0}
+.monthly-chart{height:122px;margin-bottom:5px}
+.monthly-table-wrap{border-radius:10px}
+th,td{padding:5px 8px}
+.right-column{gap:7px}
+.info-panel{padding:10px 11px;border-style:solid;border-radius:13px}
+.info-panel p{margin:4px 0;font-size:8.5px}
+.sync-status{padding:3px 4px}
+.register-panel-bottom{margin-top:6px;border-color:rgba(150,111,255,.48);background:linear-gradient(135deg,rgba(18,29,69,.94),rgba(6,18,45,.96))}
+.register-panel-bottom .register-accordion>summary{padding:10px 12px}
+.register-panel-bottom .register-content{padding:0 12px 12px}
+.register-panel-bottom .tablewrap{max-height:480px}
+.register-panel-bottom .tablewrap table{min-width:850px}
+.register-plus{display:grid;place-items:center;width:27px;height:27px;border:1px solid rgba(178,133,255,.36);border-radius:9px;background:rgba(118,73,205,.13);box-shadow:0 0 12px rgba(164,95,255,.12)}
+/* Premium form controls: dark menus, clear spacing, consistent focus and hover */
+.filter-control,.search-control{
+  min-height:38px;border-color:rgba(104,173,255,.46);border-radius:11px;
+  background:linear-gradient(135deg,rgba(18,43,86,.92),rgba(7,19,46,.97));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.075),0 4px 14px rgba(0,0,0,.12);
+  transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+.filter-control{padding:0 12px;gap:8px}
+.filter-control:focus-within,.search-control:focus-within{
+  border-color:rgba(54,224,255,.9);box-shadow:0 0 0 3px rgba(38,208,255,.12),0 0 20px rgba(42,190,255,.17);
+}
+.filter-control select,.search-control input{height:36px;font-size:10px;letter-spacing:.005em}
+.filter-control select{padding:0 20px 0 0;color:#f1f6ff;color-scheme:dark}
+.filter-control:after{right:10px;top:9px;color:#8deaff;font-size:11px}
+.filter-icon,.search-icon{color:#72eaff;font-size:14px}
+.employee-filter{width:148px}
+.year-filter{width:116px}
+.month-filter{width:145px}
+.search-control{width:215px;padding:0 11px}
+select{color-scheme:dark}
+select option{
+  color:#eaf3ff!important;background:#0b1732!important;
+  padding:9px 12px!important;font:500 12px Inter,'Segoe UI',sans-serif;
+}
+select option:checked{color:#fff!important;background:#214a78!important}
+button,summary{ -webkit-tap-highlight-color:transparent}
+.reset-button{width:38px;height:38px;border-radius:11px}
+.reset-button:hover{transform:rotate(35deg) translateY(-1px)}
+/* More intentional icon treatment */
+.heading-icon{
+  display:inline-grid;place-items:center;width:28px;height:28px;flex:0 0 28px;
+  border-radius:9px;border:1px solid currentColor;background:rgba(39,102,168,.14);
+  box-shadow:0 0 14px color-mix(in srgb,currentColor 22%,transparent),inset 0 0 10px rgba(255,255,255,.045);
+  font-size:14px;line-height:1;text-shadow:0 0 8px currentColor;
+}
+.heading-icon.cyan{color:#5deaff;background:rgba(15,185,226,.1)}
+.heading-icon.violet{color:#d28aff;background:rgba(156,77,255,.12)}
+.panel-title{gap:8px}
+.kpi-card{transition:transform .2s,border-color .2s,box-shadow .2s}
+.kpi-card:hover,.emp:hover{transform:translateY(-2px);box-shadow:0 9px 24px rgba(0,0,0,.22),0 0 20px rgba(61,189,255,.1)}
+/* Designer background details */
+.dashboard-shell{position:relative;isolation:isolate}
+.dashboard-shell:before{
+  content:"";position:fixed;z-index:-1;pointer-events:none;inset:0;
+  opacity:.14;
+  background-image:
+    linear-gradient(rgba(116,176,255,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(116,176,255,.055) 1px,transparent 1px);
+  background-size:52px 52px;
+  mask-image:linear-gradient(180deg,black,transparent 82%);
+}
+.dashboard-shell:after{
+  content:"";position:fixed;z-index:-1;pointer-events:none;
+  width:36vw;height:36vw;right:-17vw;top:23vh;border:1px solid rgba(89,190,255,.09);
+  border-radius:50%;box-shadow:0 0 0 26px rgba(89,190,255,.018),0 0 0 54px rgba(89,190,255,.012);
+}
+@media(min-width:1441px){
+  .dashboard-shell{width:calc(100% - 40px);max-width:none;padding-top:14px}
+  .dashboard-grid{grid-template-columns:minmax(0,2.25fr) minmax(290px,.75fr);gap:7px}
+  .workload-chart{height:156px}
+  .chart-medium{height:142px}
+  .monthly-chart{height:132px}
+  .left-column,.right-column{gap:6px}
+  .panel{border-radius:15px}
+}
+@media(max-width:1050px){
+  .dashboard-grid{grid-template-columns:minmax(0,1fr) 260px}
+}
+@media(max-width:760px){
+  .dashboard-grid{grid-template-columns:1fr}
+  .right-column{display:flex;flex-direction:column}
+  .register-panel-bottom{margin-top:6px}
+}
+@media(max-width:540px){
+  .dashboard-shell{width:calc(100% - 18px);padding-top:10px}
+  .filter-control{padding:0 9px}
+  .employee-filter,.year-filter,.month-filter{width:100%}
+  .month-filter select{padding-right:18px}
+  .register-panel-bottom .register-accordion>summary{padding:9px}
+  .workload-chart{height:165px}
+}
