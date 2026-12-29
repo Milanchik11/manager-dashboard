@@ -88,9 +88,9 @@ th,td{padding:5px 8px}
 .filter-control select{padding:0 20px 0 0;color:#f1f6ff;color-scheme:dark}
 .filter-control:after{right:10px;top:9px;color:#8deaff;font-size:11px}
 .filter-icon,.search-icon{color:#72eaff;font-size:14px}
-.employee-filter{width:148px}
-.year-filter{width:116px}
-.month-filter{width:145px}
+.employee-filter{width:180px}
+.year-filter{width:140px}
+.month-filter{width:150px}
 .search-control{width:215px;padding:0 11px}
 select{color-scheme:dark}
 select option{
