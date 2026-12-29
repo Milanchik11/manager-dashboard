@@ -73,7 +73,10 @@ function updateFilters() {
     years.map(y => `<option value="${y}">${y} год${y === new Date().getFullYear() ? ' · текущий' : ''}</option>`).join('');
 
   const currentYear = new Date().getFullYear();
-  const normalizedYearValue = yearValue === 'current' ? String(currentYear) : yearValue;
+  const defaultYear = dataYears.includes(currentYear)
+    ? currentYear
+    : (dataYears.length ? Math.max(...dataYears) : currentYear);
+  const normalizedYearValue = yearValue === 'current' ? String(defaultYear) : yearValue;
   const selectedYear = normalizedYearValue === 'all' ? 'all' : Number(normalizedYearValue);
   const monthOptions = selectedYear === 'all'
     ? []
@@ -84,7 +87,7 @@ function updateFilters() {
   if (employees.includes(employeeValue)) employeeSelect.value = employeeValue;
   if (normalizedYearValue === 'all') yearSelect.value = 'all';
   else if (years.includes(Number(normalizedYearValue))) yearSelect.value = normalizedYearValue;
-  else yearSelect.value = String(currentYear);
+  else yearSelect.value = String(defaultYear);
   if (monthValue === 'all' || monthOptions.some(m => m.value === monthValue)) monthSelect.value = monthValue;
 }
 
@@ -122,8 +125,13 @@ function periodSummary(employee, month, category) {
 }
 
 function sumSummaryForEmployee(emp, selectedMonth, cat) {
+  const selectedYear = document.getElementById('year')?.value || 'all';
   if (selectedMonth === 'all') {
-    return total(data.filter(x => x.employee === emp && x.category === cat));
+    return total(data.filter(x =>
+      x.employee === emp &&
+      x.category === cat &&
+      (selectedYear === 'all' || monthParts(x.month).year === Number(selectedYear))
+    ));
   }
 
   let ss = periodSummary(emp, selectedMonth, cat);
@@ -142,8 +150,12 @@ function sumCategory(arr, category) {
   const m = document.getElementById('month').value;
 
   if (m !== 'all') {
+    const selectedYear = document.getElementById('year').value;
+    const scopedData = selectedYear === 'all'
+      ? data
+      : data.filter(x => monthParts(x.month).year === Number(selectedYear));
     const employees = e === 'all'
-      ? [...new Set(data.map(x => x.employee).filter(Boolean))]
+      ? [...new Set(scopedData.map(x => x.employee).filter(Boolean))]
       : [e];
 
     let result = 0;
@@ -180,16 +192,25 @@ function chartOptions() {
     animation: { duration: 1100, easing: 'easeOutQuart' },
     plugins: {
       legend: {
-        labels: { color: '#c5d8f5', usePointStyle: true, boxWidth: 8, padding: 16 }
+        labels: { color: '#d6e5ff', usePointStyle: true, pointStyle: 'circle', boxWidth: 7, padding: 13, font: { family: 'Inter', size: 10, weight: '600' } }
+      },
+      tooltip: {
+        backgroundColor: 'rgba(5, 12, 31, .96)',
+        titleColor: '#f4f8ff',
+        bodyColor: '#dceaff',
+        borderColor: 'rgba(83, 206, 255, .42)',
+        borderWidth: 1,
+        padding: 11,
+        displayColors: true
       }
     },
     scales: {
       x: {
-        ticks: { color: '#aebbd4' },
+        ticks: { color: '#aebbd4', font: { family: 'Inter', size: 9 } },
         grid: { display: false }
       },
       y: {
-        ticks: { color: '#aebbd4' },
+        ticks: { color: '#aebbd4', font: { family: 'Inter', size: 9 } },
         grid: { color: '#263247' }
       }
     }
@@ -243,16 +264,22 @@ function draw() {
         c
       ), 0);
 
+    const employeeIndex = employeeNames.indexOf(emp) % 3;
+    const employeeIcons = [
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 3.5-6.3 8-6.3s7.2 2.1 8 6.3"/></svg>',
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8c0-2.2 2.2-4 7-4s7 1.8 7 4-2.2 4-7 4-7 1.8-7 4 2.2 4 7 4 7-1.8 7-4"/></svg>',
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5m0 14h18M7 15l4-5 3 3 6-8"/></svg>'
+    ];
     return `
-      <div class="emp">
-        <b>${emp}</b>
+      <div class="emp emp-tone-${employeeIndex}">
+        <div class="emp-icon">${employeeIcons[employeeIndex]}</div>
+        <div class="emp-copy"><b>${emp}</b>
         <div class="metric">${fmt(sum)}</div>
         <div class="small">
-          ${items.length} строк · новые:
-          ${items.filter(x => x.category === 'Новые проекты').length}
-          · закрытые:
-          ${items.filter(x => x.category === 'Закрытые проекты').length}
-        </div>
+          ${items.length} строк · новые: ${items.filter(x => x.category === 'Новые проекты').length}
+          · закрытые: ${items.filter(x => x.category === 'Закрытые проекты').length}
+        </div></div>
+        <svg class="emp-spark" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M1 25 C12 25 14 9 26 17 S42 29 53 15 S72 8 80 15 S91 18 99 5"/></svg>
       </div>
     `;
   }).join('') || '<div class="empty">Нет записей</div>';
@@ -373,9 +400,16 @@ function draw() {
     // один столбец на сотрудника.
     const selectedMonth = document.getElementById('month').value;
 
+    const selectedYearForWorkload = document.getElementById('year').value;
+    const yearScopedData = selectedYearForWorkload === 'all'
+      ? data
+      : data.filter(x => monthParts(x.month).year === Number(selectedYearForWorkload));
+    const yearScopedSummaries = selectedYearForWorkload === 'all'
+      ? summaries
+      : summaries.filter(x => monthParts(x.month).year === Number(selectedYearForWorkload));
     const workloadEmployees = [...new Set([
-      ...data.map(x => x.employee),
-      ...summaries.map(x => x.employee)
+      ...yearScopedData.map(x => x.employee),
+      ...yearScopedSummaries.map(x => x.employee)
     ].filter(name => name && name !== 'Анна'))];
 
     const workload = workloadEmployees.map(emp => ({
@@ -457,12 +491,12 @@ function draw() {
         scales: {
           x: {
             stacked: true,
-            ticks: { color: '#aebbd4' },
+            ticks: { color: '#aebbd4', font: { family: 'Inter', size: 9 } },
             grid: { display: false }
           },
           y: {
             stacked: true,
-            ticks: { color: '#aebbd4' },
+            ticks: { color: '#aebbd4', font: { family: 'Inter', size: 9 } },
             grid: { color: '#263247' }
           }
         }
