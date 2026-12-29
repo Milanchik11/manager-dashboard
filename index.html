@@ -5,21 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050b20">
   <title>NOVA Analytics — Отчет менеджеров</title>
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261229-premium">
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=20261229-premium">
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png?v=20261229-premium">
-  <link rel="shortcut icon" href="./favicon.ico?v=20261229-premium">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20261229-premium">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261229-premium-v3">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=20261229-premium-v3">
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png?v=20261229-premium-v3">
+  <link rel="shortcut icon" href="./favicon.ico?v=20261229-premium-v3">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20261229-premium-v3">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="stylesheet" href="./style.css?v=20261229-premium">
+  <link rel="stylesheet" href="./style.css?v=20261229-premium-v3">
 </head>
 <body>
   <div class="app-loader" id="appLoader" role="status" aria-live="polite">
     <div class="loader-glow" aria-hidden="true"></div>
     <div class="loader-panel">
       <div class="loader-kicker">Отдел · аналитика производительности</div>
-      <div class="loader-brand">NOVA <span>ANALYTICS</span></div>
-      <div class="loader-ring" aria-hidden="true"></div>
+<div class="loader-ring" aria-hidden="true"></div>
       <div class="loader-status" id="loaderStatus">Подготавливаем аналитический отчёт…</div>
       <div class="loader-detail" id="loaderDetail">Подключаемся к Google Sheets и загружаем показатели</div>
       <div class="loader-progress" aria-hidden="true"></div>
@@ -41,7 +40,7 @@
       </div>
       <div class="filters" aria-label="Фильтры отчета">
         <label class="filter-control employee-filter"><span class="filter-icon">♙</span><select id="emp" aria-label="Сотрудник"><option value="all">Все сотрудники</option></select></label>
-        <label class="filter-control year-filter"><span class="filter-icon">▦</span><select id="year" aria-label="Год"><option value="current">Текущий год</option></select></label>
+        <label class="filter-control year-filter"><span class="filter-icon">▦</span><select id="year" aria-label="Год"><option value="current">Выберите год</option></select></label>
         <label class="filter-control month-filter"><span class="filter-icon">▣</span><select id="month" aria-label="Месяц"><option value="all">Все месяцы</option></select></label>
         <label class="search-control"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="Поиск по ID / типу / категории" aria-label="Поиск"></label>
         <button class="reset-button" id="reset" type="button" aria-label="Сбросить фильтры" title="Сбросить фильтры"><span>↻</span></button>
@@ -88,12 +87,6 @@
       </section>
 
       <aside class="right-column">
-        <section class="panel register-panel">
-          <details class="register-accordion">
-            <summary><span class="heading-icon cyan">▤</span><span class="register-summary-copy"><strong>Реестр работ</strong><small>Нажмите, чтобы раскрыть список всех записей. По умолчанию реестр свернут.</small></span><span class="pill" id="registerCount">— записей</span><span class="register-plus">＋</span></summary>
-            <div class="register-content"><div class="tablewrap"><table><thead><tr><th>Сотрудник</th><th>Месяц</th><th>Категория</th><th>Тип / статус</th><th>ID / ссылка</th><th>Дата</th><th>Сумма</th></tr></thead><tbody id="rows"></tbody></table></div></div>
-          </details>
-        </section>
 
         <section class="panel info-panel">
           <h2 class="info-title"><span class="info-symbol">ⓘ</span>Как считаются показатели:</h2>
@@ -105,7 +98,14 @@
         <section class="sync-status"><span class="sync-dot"></span><div><strong>Онлайн-синхронизация активна</strong><span id="footer">Подключение к Google Sheets…</span></div></section>
       </aside>
     </div>
+
+    <section class="panel register-panel register-panel-bottom">
+      <details class="register-accordion">
+        <summary><span class="heading-icon cyan">▤</span><span class="register-summary-copy"><strong>Реестр работ</strong><small>Нажмите, чтобы раскрыть список всех записей. По умолчанию реестр свернут.</small></span><span class="pill" id="registerCount">— записей</span><span class="register-plus">＋</span></summary>
+        <div class="register-content"><div class="tablewrap"><table><thead><tr><th>Сотрудник</th><th>Месяц</th><th>Категория</th><th>Тип / статус</th><th>ID / ссылка</th><th>Дата</th><th>Сумма</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+      </details>
+    </section>
   </main>
-  <script src="./app.js?v=20261229-premium"></script>
+  <script src="./app.js?v=20261229-premium-v3"></script>
 </body>
 </html>
