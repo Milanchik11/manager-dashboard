@@ -273,3 +273,82 @@ th,td{padding:8px 11px}
   .monthly-chart{height:190px}
   .kpi-card{min-height:76px}
 }
+
+
+/* v6 — enlarged dashboard panels and readable typography */
+.workload-card{padding:24px 26px 22px}
+.workload-chart{height:440px;margin-top:16px}
+.workload-heading h2,.panel-title,.monthly-heading-copy h2{font-size:17px}
+.workload-heading p,.monthly-heading-copy p,.monthly-chart-note{font-size:12px;line-height:1.55}
+.workload-tag{font-size:11px;padding:8px 13px}
+.kpi-grid{gap:14px}
+.kpi-card{min-height:112px;padding:18px 20px;gap:16px}
+.kpi-icon{width:48px;height:48px;flex-basis:48px}
+.kpi-icon svg{width:28px;height:28px}
+.kpi-copy .metric{font-size:clamp(20px,1.65vw,26px)}
+.kpi-copy .muted,.kpi-copy .small{font-size:11px;line-height:1.5}
+.charts-grid{gap:14px}
+.chart-panel{padding:20px 22px 18px;min-height:430px}
+.chart-medium{height:330px}
+.panel-title{margin-bottom:16px}
+.panel-title .heading-icon{width:34px;height:34px;flex-basis:34px;font-size:17px}
+.employees-panel{padding:20px 22px;min-height:170px}
+.people{gap:14px}
+.emp{min-height:112px;padding:16px 18px}
+.emp b,.emp-copy b{font-size:13px}
+.emp .metric{font-size:clamp(21px,1.7vw,27px)}
+.emp .small,.emp-copy .small{font-size:11px;line-height:1.5}
+.emp-icon{width:42px;height:42px}
+.emp-spark{width:105px;height:40px}
+.monthly-panel{padding:22px 24px 20px}
+.monthly-head{gap:18px}
+.monthly-total{min-width:240px;padding:15px 18px}
+.monthly-total .eyebrow{font-size:10px}
+.monthly-total .metric{font-size:25px}
+.monthly-subtitle{font-size:11px}
+.monthly-chart-note{margin:14px 0 0}
+.monthly-chart{height:420px;margin:14px 0 18px}
+.monthly-table-wrap{border-radius:14px}
+.monthly-table th,.monthly-table td{padding:13px 15px;font-size:12px;line-height:1.5}
+.monthly-table td .category-chip,.monthly-table .chip{font-size:10px;padding:5px 8px}
+.register-panel-bottom .register-accordion>summary{padding:19px 22px}
+.register-summary-copy strong{font-size:15px}
+.register-summary-copy small{font-size:11px}
+.register-panel-bottom .register-content{padding:0 22px 20px}
+.register-panel-bottom th,.register-panel-bottom td{padding:11px 13px;font-size:12px}
+.bottom-information .info-panel{padding:18px 22px}
+.bottom-information .info-title{font-size:15px}
+.bottom-information .info-panel p{font-size:12px;line-height:1.7}
+.bottom-information .sync-status strong{font-size:12px}
+.bottom-information .sync-status span:last-child{font-size:11px}
+.filter-control,.search-control{min-height:44px}
+.filter-control select,.search-control input{height:42px;font-size:12px}
+.filter-icon,.search-icon{font-size:16px}
+.reset-button{width:44px;height:44px;font-size:18px}
+select option{font-size:13px!important;padding:12px 18px!important}
+@media(min-width:1441px){
+  .workload-chart{height:480px}
+  .chart-medium{height:370px}
+  .monthly-chart{height:460px}
+  .chart-panel{min-height:480px}
+  .employees-panel{min-height:185px}
+}
+@media(max-width:900px){
+  .workload-chart{height:340px}
+  .chart-medium{height:290px}
+  .monthly-chart{height:330px}
+  .chart-panel{min-height:380px}
+}
+@media(max-width:620px){
+  .workload-card{padding:15px}
+  .workload-chart{height:280px}
+  .kpi-grid{gap:9px}
+  .kpi-card{min-height:96px;padding:12px}
+  .chart-panel{min-height:350px;padding:15px}
+  .chart-medium{height:280px}
+  .employees-panel{padding:15px;min-height:0}
+  .emp{min-height:92px;padding:12px}
+  .monthly-panel{padding:15px}
+  .monthly-chart{height:280px}
+  .monthly-table th,.monthly-table td{padding:9px 10px;font-size:11px}
+}
