@@ -91,7 +91,7 @@ function updateFilters() {
   employeeSelect.innerHTML = '<option value="all">Все сотрудники</option>' +
     employees.map(x => `<option value="${x}">${x}</option>`).join('');
   yearSelect.innerHTML = '<option value="all">Все годы</option>' +
-    years.map(y => `<option value="${y}">${y} год${y === currentYear ? ' · текущий' : ''}</option>`).join('');
+    years.map(y => `<option value="${y}">${y} год</option>`).join('');
 
   const defaultYear = dataYears.includes(currentYear)
     ? currentYear
@@ -103,7 +103,7 @@ function updateFilters() {
     .filter(m => selectedYear === 'all' || m.year === selectedYear)
     .sort((a, b) => a.year - b.year || a.monthIndex - b.monthIndex);
 
-  monthSelect.innerHTML = '<option value="all">Все существующие месяцы</option>' +
+  monthSelect.innerHTML = '<option value="all">Все месяцы</option>' +
     monthOptions.map(m => `<option value="${m.value}">${m.label}</option>`).join('');
 
   if (employees.includes(employeeValue)) employeeSelect.value = employeeValue;
