@@ -96,7 +96,7 @@ function updateFilters() {
     .sort((a, b) => a.year - b.year || a.monthIndex - b.monthIndex);
 
   monthSelect.innerHTML = '<option value="all">Все месяцы</option>' +
-    monthOptions.map(m => `<option value="${m.value}">${m.label}</option>`).join('');
+    monthOptions.map(m => `<option value="${m.value}">${MONTHS_RU[m.monthIndex]}</option>`).join('');
 
   if (employees.includes(employeeValue)) employeeSelect.value = employeeValue;
   if (normalizedYearValue === 'all') yearSelect.value = 'all';
