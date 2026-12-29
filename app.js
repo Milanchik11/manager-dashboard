@@ -61,8 +61,7 @@ function updateFilters() {
   const employees = [...new Set(data.map(x => x.employee).filter(x => x && x !== 'Анна'))]
     .sort((a, b) => a.localeCompare(b, 'ru'));
 
-  // Build the available calendar months from actual report data only.
-  // A month is scoped by YYYY-MM, so January 2026 and January 2027 never mix.
+  // Years and months are created only from periods present in the loaded report.
   const monthSources = [...data, ...summaries, ...monthly];
   const availableMonths = new Map();
   monthSources.forEach(item => {
@@ -72,30 +71,23 @@ function updateFilters() {
     const parts = monthParts(rawMonth);
     if (key && parts.year && parts.monthIndex >= 0) {
       availableMonths.set(key, {
-        value: key,
-        year: parts.year,
-        monthIndex: parts.monthIndex,
+        value: key, year: parts.year, monthIndex: parts.monthIndex,
         label: `${MONTHS_RU[parts.monthIndex]}, ${parts.year}`
       });
     }
   });
 
-  const dataYears = [...new Set([...availableMonths.values()].map(m => m.year))];
-  const currentYear = new Date().getFullYear();
-  const minYear = Math.min(currentYear, ...(dataYears.length ? dataYears : [currentYear]));
-  // Keep the next year selectable in advance; its month list stays empty until data arrives.
-  const maxYear = Math.max(currentYear + 1, ...(dataYears.length ? dataYears : [currentYear]));
-  const years = [];
-  for (let y = maxYear; y >= minYear; y--) years.push(y);
+  const years = [...new Set([...availableMonths.values()].map(m => m.year))]
+    .sort((a, b) => b - a);
 
   employeeSelect.innerHTML = '<option value="all">Все сотрудники</option>' +
     employees.map(x => `<option value="${x}">${x}</option>`).join('');
   yearSelect.innerHTML = '<option value="all">Все годы</option>' +
     years.map(y => `<option value="${y}">${y} год</option>`).join('');
 
-  const defaultYear = dataYears.includes(currentYear)
-    ? currentYear
-    : (dataYears.length ? Math.max(...dataYears) : currentYear);
+  const defaultYear = years.includes(new Date().getFullYear())
+    ? new Date().getFullYear()
+    : (years.length ? years[0] : 'all');
   const normalizedYearValue = yearValue === 'current' ? String(defaultYear) : yearValue;
   const selectedYear = normalizedYearValue === 'all' ? 'all' : Number(normalizedYearValue);
 
@@ -111,9 +103,9 @@ function updateFilters() {
   else if (years.includes(Number(normalizedYearValue))) yearSelect.value = normalizedYearValue;
   else yearSelect.value = String(defaultYear);
 
-  // If the selected month does not exist in the chosen year, return to all available months.
   monthSelect.value = monthOptions.some(m => m.value === monthValue) ? monthValue : 'all';
 }
+
 function current() {
   const e = document.getElementById('emp').value;
   const y = document.getElementById('year').value;
