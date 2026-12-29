@@ -31,57 +31,73 @@ const fmt = n =>
   new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 })
     .format(Number(n) || 0) + ' ₽';
 
+const MONTHS_RU = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+
+function monthParts(value) {
+  const text = String(value || '').trim().toLowerCase();
+  const yearMatch = text.match(/(20\d{2})/);
+  const year = yearMatch ? Number(yearMatch[1]) : 0;
+  const monthIndex = MONTHS_RU.findIndex(name => text.includes(name.toLowerCase().slice(0, 4)));
+  return { year, monthIndex };
+}
+
+function monthKey(value) {
+  const p = monthParts(value);
+  return p.year && p.monthIndex >= 0 ? `${p.year}-${String(p.monthIndex + 1).padStart(2, '0')}` : '';
+}
+
 function monthSort(a, b) {
-  const names = [
-    'январ', 'феврал', 'март', 'апрель', 'май',
-    'июн', 'июл', 'август', 'сентябр',
-    'октябр', 'ноябр', 'декабр'
-  ];
-
-  const idx = s => {
-    let p = String(s).split(' ');
-    return Number(p[1] || 0) * 12 +
-      Math.max(0, names.findIndex(n =>
-        p[0]?.toLowerCase().startsWith(n)
-      ));
-  };
-
-  return idx(a) - idx(b);
+  return monthKey(a).localeCompare(monthKey(b));
 }
 
 function updateFilters() {
-  const es = [...new Set(
-    data.map(x => x.employee).filter(x => x && x !== 'Анна')
-  )].sort((a, b) => a.localeCompare(b, 'ru'));
+  const employeeSelect = document.getElementById('emp');
+  const yearSelect = document.getElementById('year');
+  const monthSelect = document.getElementById('month');
+  const employeeValue = employeeSelect.value;
+  const yearValue = yearSelect.value;
+  const monthValue = monthSelect.value;
 
-  const ms = [...new Set(
-    data.map(x => x.month).filter(Boolean)
-  )].sort(monthSort);
+  const employees = [...new Set(data.map(x => x.employee).filter(x => x && x !== 'Анна'))]
+    .sort((a, b) => a.localeCompare(b, 'ru'));
+  const dataYears = data.map(x => monthParts(x.month).year).filter(Boolean);
+  const minYear = Math.min(new Date().getFullYear(), ...(dataYears.length ? dataYears : [new Date().getFullYear()]));
+  // Include the upcoming calendar year so January is ready before the first new record arrives.
+  const maxYear = Math.max(new Date().getFullYear() + 1, ...(dataYears.length ? dataYears : [new Date().getFullYear()]));
+  const years = [];
+  for (let y = maxYear; y >= minYear; y--) years.push(y);
 
-  let e = document.getElementById('emp');
-  let m = document.getElementById('month');
+  employeeSelect.innerHTML = '<option value="all">Все сотрудники</option>' +
+    employees.map(x => `<option value="${x}">${x}</option>`).join('');
+  yearSelect.innerHTML = '<option value="all">Все годы</option>' +
+    years.map(y => `<option value="${y}">${y} год${y === new Date().getFullYear() ? ' · текущий' : ''}</option>`).join('');
 
-  let oe = e.value;
-  let om = m.value;
+  const currentYear = new Date().getFullYear();
+  const normalizedYearValue = yearValue === 'current' ? String(currentYear) : yearValue;
+  const selectedYear = normalizedYearValue === 'all' ? 'all' : Number(normalizedYearValue);
+  const monthOptions = selectedYear === 'all'
+    ? []
+    : MONTHS_RU.map((name, i) => ({ value: `${selectedYear}-${String(i + 1).padStart(2, '0')}`, label: `${name}, ${selectedYear}` }));
+  monthSelect.innerHTML = '<option value="all">Все месяцы</option>' +
+    monthOptions.map(m => `<option value="${m.value}">${m.label}</option>`).join('');
 
-  e.innerHTML = '<option value="all">Все сотрудники</option>' +
-    es.map(x => `<option value="${x}">${x}</option>`).join('');
-
-  m.innerHTML = '<option value="all">Все месяцы</option>' +
-    ms.map(x => `<option value="${x}">${x}</option>`).join('');
-
-  if (es.includes(oe)) e.value = oe;
-  if (ms.includes(om)) m.value = om;
+  if (employees.includes(employeeValue)) employeeSelect.value = employeeValue;
+  if (normalizedYearValue === 'all') yearSelect.value = 'all';
+  else if (years.includes(Number(normalizedYearValue))) yearSelect.value = normalizedYearValue;
+  else yearSelect.value = String(currentYear);
+  if (monthValue === 'all' || monthOptions.some(m => m.value === monthValue)) monthSelect.value = monthValue;
 }
 
 function current() {
   const e = document.getElementById('emp').value;
+  const y = document.getElementById('year').value;
   const m = document.getElementById('month').value;
   const q = document.getElementById('search').value.toLowerCase();
 
   return data.filter(x =>
     (e === 'all' || x.employee === e) &&
-    (m === 'all' || x.month === m) &&
+    (y === 'all' || monthParts(x.month).year === Number(y)) &&
+    (m === 'all' || monthKey(x.month) === m) &&
     (!q || [x.id, x.type, x.status, x.category]
       .some(v => String(v || '').toLowerCase().includes(q)))
   );
@@ -101,7 +117,7 @@ function periodSummary(employee, month, category) {
   return summaries.filter(s =>
     s.employee === employee &&
     s.category === category &&
-    (!month || month === 'all' || s.month === month)
+    (!month || month === 'all' || monthKey(s.month) === month)
   );
 }
 
@@ -116,7 +132,7 @@ function sumSummaryForEmployee(emp, selectedMonth, cat) {
 
   return total(data.filter(x =>
     x.employee === emp &&
-    x.month === selectedMonth &&
+    monthKey(x.month) === selectedMonth &&
     x.category === cat
   ));
 }
@@ -140,7 +156,7 @@ function sumCategory(arr, category) {
       } else {
         result += total(data.filter(x =>
           x.employee === emp &&
-          x.month === m &&
+          monthKey(x.month) === m &&
           x.category === category
         ));
       }
@@ -196,11 +212,20 @@ function draw() {
     arr.filter(x => x.category === c).length
   );
 
+  const categoryIcons = [
+    '<svg viewBox="0 0 24 24"><path d="M3 8 12 3l9 5-9 5-9-5Z M3 12l9 5 9-5 M3 16l9 5 9-5"/></svg>',
+    '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m7 12 3 3 7-7"/></svg>',
+    '<svg viewBox="0 0 24 24"><path d="M4 20V13h4v7M10 20V8h4v12M16 20V3h4v17"/></svg>',
+    '<svg viewBox="0 0 24 24"><path d="m12 2 3 6 7 1-5 5 1 8-6-3-6 3 1-8-5-5 7-1 3-6Z"/></svg>',
+    '<svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z M3 12l9 5 9-5 M3 16l9 5 9-5"/></svg>'
+  ];
+  const categoryClasses = ['cyan','violet','purple','gold','teal'];
   document.getElementById('kpis').innerHTML = categories.map((c, i) => `
-    <div class="card">
-      <div class="muted">${c}</div>
+    <div class="card kpi-card ${categoryClasses[i]}">
+      <div class="kpi-icon">${categoryIcons[i]}</div>
+      <div class="kpi-copy"><div class="muted">${c}</div>
       <div class="metric">${fmt(totals[i])}</div>
-      <div class="small">${counts[i]} записей · сумма категории</div>
+      <div class="small">${counts[i]} записей · сумма категории</div></div>
     </div>
   `).join('');
 
@@ -253,11 +278,12 @@ function draw() {
     `).join('') ||
     '<tr><td colspan="7" class="empty">Нет записей</td></tr>';
 
-  const months = [...new Set(data.map(x => x.month).filter(Boolean))]
-    .sort(monthSort);
+  const selectedYearForReport = document.getElementById('year').value;
+  const reportSource = selectedYearForReport === 'all' ? data : data.filter(x => monthParts(x.month).year === Number(selectedYearForReport));
+  const months = [...new Set(reportSource.map(x => x.month).filter(Boolean))].sort(monthSort);
 
   const monthlyData = months.map(m => {
-    const items = data.filter(x => x.month === m);
+    const items = reportSource.filter(x => x.month === m);
 
     return {
       month: m,
@@ -477,12 +503,19 @@ async function refresh() {
   }
 }
 
-['emp', 'month', 'search'].forEach(id =>
-  document.getElementById(id).addEventListener('input', draw)
-);
+document.getElementById('emp').addEventListener('change', draw);
+document.getElementById('year').addEventListener('change', () => {
+  document.getElementById('month').value = 'all';
+  updateFilters();
+  draw();
+});
+document.getElementById('month').addEventListener('change', draw);
+document.getElementById('search').addEventListener('input', draw);
 
 document.getElementById('reset').onclick = () => {
   document.getElementById('emp').value = 'all';
+  document.getElementById('year').value = 'current';
+  updateFilters();
   document.getElementById('month').value = 'all';
   document.getElementById('search').value = '';
   draw();
