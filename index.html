@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050b20">
   <title>NOVA Analytics — Отчет менеджеров</title>
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261229-premium-v3">
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=20261229-premium-v3">
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png?v=20261229-premium-v3">
-  <link rel="shortcut icon" href="./favicon.ico?v=20261229-premium-v3">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20261229-premium-v3">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261229-premium-v4">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=20261229-premium-v4">
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png?v=20261229-premium-v4">
+  <link rel="shortcut icon" href="./favicon.ico?v=20261229-premium-v4">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20261229-premium-v4">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="stylesheet" href="./style.css?v=20261229-premium-v3">
+  <link rel="stylesheet" href="./style.css?v=20261229-premium-v4">
 </head>
 <body>
   <div class="app-loader" id="appLoader" role="status" aria-live="polite">
@@ -86,17 +86,7 @@
         </section>
       </section>
 
-      <aside class="right-column">
 
-        <section class="panel info-panel">
-          <h2 class="info-title"><span class="info-symbol">ⓘ</span>Как считаются показатели:</h2>
-          <p>Карточки сотрудника за выбранный период используют значения из Google-таблицы рядом с точной подписью «ИТОГО за период, сумма».</p>
-          <p>При выборе «Все месяцы» для итогов и диаграмм используются записи по строкам отчета. В месячном окне сумма складывается по категориям работ: новые проекты, закрытые проекты, кросс-продажи, оценка и наполнение (если категория есть на листе сотрудника).</p>
-          <p>Суммирование категорий отражает объем записанных работ; если одна задача присутствует в нескольких категориях исходного отчета, она учитывается в каждой из них, без автоматического дедублирования.</p>
-        </section>
-
-        <section class="sync-status"><span class="sync-dot"></span><div><strong>Онлайн-синхронизация активна</strong><span id="footer">Подключение к Google Sheets…</span></div></section>
-      </aside>
     </div>
 
     <section class="panel register-panel register-panel-bottom">
@@ -105,7 +95,17 @@
         <div class="register-content"><div class="tablewrap"><table><thead><tr><th>Сотрудник</th><th>Месяц</th><th>Категория</th><th>Тип / статус</th><th>ID / ссылка</th><th>Дата</th><th>Сумма</th></tr></thead><tbody id="rows"></tbody></table></div></div>
       </details>
     </section>
+
+    <section class="bottom-information">
+      <section class="panel info-panel">
+        <h2 class="info-title"><span class="info-symbol">ⓘ</span>Как считаются показатели:</h2>
+        <p>Карточки сотрудника за выбранный период используют значения из Google-таблицы рядом с точной подписью «ИТОГО за период, сумма».</p>
+        <p>При выборе «Все месяцы» для итогов и диаграмм используются записи по строкам отчета. В месячном окне сумма складывается по категориям работ: новые проекты, закрытые проекты, кросс-продажи, оценка и наполнение (если категория есть на листе сотрудника).</p>
+        <p>Суммирование категорий отражает объем записанных работ; если одна задача присутствует в нескольких категориях исходного отчета, она учитывается в каждой из них, без автоматического дедублирования.</p>
+      </section>
+      <section class="sync-status"><span class="sync-dot"></span><div><strong>Онлайн-синхронизация активна</strong><span id="footer">Подключение к Google Sheets…</span></div></section>
+    </section>
   </main>
-  <script src="./app.js?v=20261229-premium-v3"></script>
+  <script src="./app.js?v=20261229-premium-v4"></script>
 </body>
 </html>
