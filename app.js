@@ -72,7 +72,7 @@ function updateFilters() {
     if (key && parts.year && parts.monthIndex >= 0) {
       availableMonths.set(key, {
         value: key, year: parts.year, monthIndex: parts.monthIndex,
-        label: `${MONTHS_RU[parts.monthIndex]}, ${parts.year}`
+        label: MONTHS_RU[parts.monthIndex]
       });
     }
   });
