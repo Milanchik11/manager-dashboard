@@ -6,6 +6,26 @@ let data = [];
 let summaries = [];
 let monthly = [];
 let charts = [];
+let initialLoadFinished = false;
+
+function updateLoader(status, detail, hasError = false) {
+  const loader = document.getElementById('appLoader');
+  if (!loader) return;
+  const statusEl = document.getElementById('loaderStatus');
+  const detailEl = document.getElementById('loaderDetail');
+  if (statusEl) statusEl.textContent = status;
+  if (detailEl) detailEl.textContent = detail;
+  loader.classList.toggle('has-error', hasError);
+}
+
+function finishInitialLoad() {
+  const loader = document.getElementById('appLoader');
+  if (loader) {
+    loader.classList.add('is-hidden');
+    window.setTimeout(() => loader.remove(), 750);
+  }
+  initialLoadFinished = true;
+}
 
 const fmt = n =>
   new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 })
@@ -141,9 +161,10 @@ function chartOptions() {
   return {
     responsive: true,
     maintainAspectRatio: false,
+    animation: { duration: 1100, easing: 'easeOutQuart' },
     plugins: {
       legend: {
-        labels: { color: '#b9c6df' }
+        labels: { color: '#c5d8f5', usePointStyle: true, boxWidth: 8, padding: 16 }
       }
     },
     scales: {
@@ -425,6 +446,7 @@ function draw() {
 }
 
 async function refresh() {
+  if (!initialLoadFinished) updateLoader('Загружаем данные отчёта…', 'Получаем показатели сотрудников и категории работ');
   try {
     const r = await fetch(API_URL + '?t=' + Date.now(), {
       cache: 'no-store'
@@ -440,6 +462,7 @@ async function refresh() {
 
     updateFilters();
     draw();
+    if (!initialLoadFinished) finishInitialLoad();
 
     document.getElementById('footer').textContent =
       'Онлайн-синхронизация активна · обновлено: ' +
@@ -450,6 +473,7 @@ async function refresh() {
     document.getElementById('footer').textContent =
       'Не удалось загрузить Google Sheets. Проверьте публикацию Apps Script ' +
       'и доступ Web App. ' + e.message;
+    if (!initialLoadFinished) updateLoader('Не удалось загрузить отчёт', 'Проверьте подключение к интернету и попробуйте ещё раз.', true);
   }
 }
 
@@ -463,6 +487,9 @@ document.getElementById('reset').onclick = () => {
   document.getElementById('search').value = '';
   draw();
 };
+
+const loaderRetry = document.getElementById('loaderRetry');
+if (loaderRetry) loaderRetry.addEventListener('click', refresh);
 
 refresh();
 setInterval(refresh, REFRESH_MS);
