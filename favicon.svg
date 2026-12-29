@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<title>Neon Glass Premium — Manager Analytics</title>
+<desc>Original scalable vector recreation of a glossy cyan, blue, violet and magenta analytics app icon with rising bars and an upward arrow.</desc>
+<defs>
+  <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#071b3c"/><stop offset=".48" stop-color="#081337"/><stop offset="1" stop-color="#180b3d"/>
+  </linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#11eaff"/><stop offset=".36" stop-color="#087aff"/><stop offset=".68" stop-color="#8d39ff"/><stop offset="1" stop-color="#ff35ed"/>
+  </linearGradient>
+  <linearGradient id="frame" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#16f4ff"/><stop offset=".48" stop-color="#168dff"/><stop offset="1" stop-color="#ec36ff"/>
+  </linearGradient>
+  <linearGradient id="bar1" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#19efff"/><stop offset=".55" stop-color="#087fe9"/><stop offset="1" stop-color="#0752b9"/>
+  </linearGradient>
+  <linearGradient id="bar2" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#25eaff"/><stop offset=".48" stop-color="#167de9"/><stop offset="1" stop-color="#5549e8"/>
+  </linearGradient>
+  <linearGradient id="bar3" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#6beeff"/><stop offset=".48" stop-color="#4274ff"/><stop offset="1" stop-color="#8b42ed"/>
+  </linearGradient>
+  <linearGradient id="bar4" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#80eaff"/><stop offset=".42" stop-color="#6b54ff"/><stop offset="1" stop-color="#ed27e9"/>
+  </linearGradient>
+  <linearGradient id="arrow" x1=".05" y1=".9" x2=".95" y2=".1">
+    <stop offset="0" stop-color="#00cfff"/><stop offset=".55" stop-color="#5afaff"/><stop offset="1" stop-color="#f7b8ff"/>
+  </linearGradient>
+  <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#00dfff" stop-opacity=".05"/><stop offset=".45" stop-color="#278bff" stop-opacity=".42"/><stop offset="1" stop-color="#d52cff" stop-opacity=".55"/>
+  </linearGradient>
+  <radialGradient id="shine" cx=".22" cy=".08" r=".9">
+    <stop offset="0" stop-color="#42eaff" stop-opacity=".34"/><stop offset=".5" stop-color="#247fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+    <circle cx="3" cy="3" r="1.8" fill="#39dfff" opacity=".52"/>
+  </pattern>
+  <filter id="glowCyan" x="-80%" y="-80%" width="260%" height="260%">
+    <feGaussianBlur stdDeviation="13" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 0.02 0 0 0 0 0.72 0 0 0 0 1 0 0 0 .9 0" result="c"/><feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="glowPurple" x="-80%" y="-80%" width="260%" height="260%">
+    <feGaussianBlur stdDeviation="17" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 0.62 0 0 0 0 0.08 0 0 0 0 1 0 0 0 .8 0" result="c"/><feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="20" result="blur"/><feOffset dy="16"/><feComponentTransfer><feFuncA type="linear" slope=".48"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <clipPath id="shellClip"><rect x="42" y="42" width="940" height="940" rx="218"/></clipPath>
+</defs>
+
+<rect width="1024" height="1024" rx="220" fill="#030817"/>
+<rect x="42" y="42" width="940" height="940" rx="218" fill="url(#shell)" stroke="url(#rim)" stroke-width="7" filter="url(#softShadow)"/>
+<g clip-path="url(#shellClip)">
+  <rect x="42" y="42" width="940" height="940" fill="url(#shine)"/>
+  <path d="M40 215 C210 125 350 95 520 76 C710 54 858 95 985 170 L985 42 L40 42Z" fill="#5beaff" opacity=".07"/>
+  <path d="M48 805 C190 700 280 770 400 850 C535 940 700 936 980 755 L980 1000 L42 1000Z" fill="url(#wave)" opacity=".8"/>
+  <path d="M42 858 C205 735 315 790 440 875 C590 976 745 930 982 790" fill="none" stroke="url(#frame)" stroke-width="3" opacity=".75" filter="url(#glowPurple)"/>
+  <path d="M42 900 C220 780 315 836 450 910 C610 1000 780 950 982 830" fill="none" stroke="#38dfff" stroke-width="2" opacity=".5"/>
+  <path d="M75 810 C175 750 240 770 330 820 L330 955 L60 955Z" fill="url(#dots)" opacity=".42"/>
+  <path d="M650 845 C770 790 880 770 980 700 L980 980 L650 980Z" fill="url(#dots)" opacity=".34"/>
+</g>
+
+<!-- Main glass analytics frame -->
+<path d="M178 745 V335 Q178 220 292 220 H790 Q866 220 866 296 V735 Q866 842 760 842 H302 Q178 842 178 745Z"
+      fill="#061a3b" fill-opacity=".28" stroke="url(#frame)" stroke-width="17" stroke-linejoin="round"
+      filter="url(#glowCyan)"/>
+<path d="M190 738 V338 Q190 234 295 234 H775" fill="none" stroke="#c6fbff" stroke-opacity=".75" stroke-width="4"/>
+<path d="M852 320 V730 Q852 826 756 826 H300 Q205 826 190 770" fill="none" stroke="#e6a7ff" stroke-opacity=".52" stroke-width="4"/>
+
+<!-- Subtle chart grid -->
+<g opacity=".16" stroke="#4e9edb" stroke-width="2">
+  <path d="M220 350 H830 M220 430 H830 M220 510 H830 M220 590 H830"/>
+  <path d="M300 300 V740 M420 300 V740 M540 300 V740 M660 300 V740 M780 300 V740"/>
+</g>
+
+<!-- Rising bars -->
+<g filter="url(#glowCyan)">
+  <rect x="214" y="598" width="132" height="178" rx="31" fill="url(#bar1)" stroke="#4df7ff" stroke-width="5"/>
+  <rect x="382" y="535" width="132" height="241" rx="31" fill="url(#bar2)" stroke="#69eaff" stroke-width="5"/>
+  <rect x="550" y="463" width="132" height="313" rx="31" fill="url(#bar3)" stroke="#91dfff" stroke-width="5"/>
+</g>
+<g filter="url(#glowPurple)">
+  <rect x="718" y="372" width="132" height="404" rx="31" fill="url(#bar4)" stroke="#efb0ff" stroke-width="5"/>
+</g>
+<!-- Glass highlights on bars -->
+<g fill="#fff" opacity=".16">
+  <path d="M220 630 Q280 590 340 614 V680 L220 752Z"/>
+  <path d="M388 565 Q448 520 508 550 V620 L388 712Z"/>
+  <path d="M556 493 Q616 450 676 480 V558 L556 665Z"/>
+  <path d="M724 402 Q784 355 844 388 V480 L724 588Z"/>
+</g>
+
+<!-- Upward growth arrow -->
+<path d="M176 526 C340 512 485 466 605 390 C690 336 748 281 802 220"
+      fill="none" stroke="url(#arrow)" stroke-width="34" stroke-linecap="round" filter="url(#glowCyan)"/>
+<path d="M176 526 C340 512 485 466 605 390 C690 336 748 281 802 220"
+      fill="none" stroke="#d7ffff" stroke-opacity=".82" stroke-width="6" stroke-linecap="round"/>
+<path d="M783 178 L905 155 Q922 152 917 172 L892 296 Q888 315 873 302 L844 275 L815 303 Q800 316 787 301 L758 270 Q744 256 760 243 L788 220 L766 199 Q751 183 783 178Z"
+      fill="url(#arrow)" stroke="#f0e7ff" stroke-width="6" filter="url(#glowPurple)"/>
+<path d="M781 190 L895 169" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".72"/>
+</svg>
